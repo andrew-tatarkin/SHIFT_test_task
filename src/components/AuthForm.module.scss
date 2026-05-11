@@ -1,0 +1,162 @@
+.wrapper {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	max-width: 46.4rem;
+	margin: 25rem auto;
+	font-family: 'Inter', sans-serif;
+
+	h1 {
+		font-size: 2rem;
+		font-weight: 700;
+		margin-bottom: 2.4rem;
+		color: #1a1d23;
+	}
+
+	p {
+		text-align: left;
+		font-size: 1.6rem;
+		color: #676c7a;
+		line-height: 1.4;
+		margin-bottom: 3.2rem;
+		max-width: 29rem;
+
+		@include mobile {
+			text-align: center;
+		}
+	}
+
+	@include mobile {
+		align-items: center;
+	}
+}
+
+.form {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 2.4rem;
+}
+
+.inputGroup {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+
+	input {
+		width: 100%;
+		color: #1a1d23;
+		padding: 1.6rem;
+		border: 1px solid #dce0e5;
+		border-radius: 1.2rem;
+		font-size: 1.6rem;
+		outline: none;
+		transition: border-color 0.2s;
+		background-color: transparent;
+
+		&:focus {
+			border-color: #2477ff;
+		}
+
+		&:disabled {
+			// background-color: #f5f7fa;
+			cursor: not-allowed;
+		}
+
+		&::placeholder {
+			// color: #9da3b0;
+		}
+
+		@include mobile {
+			width: 90%;
+			text-align: center;
+			margin: auto;
+		}
+	}
+
+	.error {
+		color: #f64c4c;
+		font-size: 1.4rem;
+		margin-top: 0.2rem;
+	}
+}
+
+.button {
+	width: 100%;
+	padding: 1.6rem;
+	background-color: #2477ff;
+	color: white;
+	border: none;
+	border-radius: 1.2rem;
+	font-size: 1.6rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: opacity 0.2s;
+	max-width: 30rem;
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
+	&:hover:not(:disabled) {
+		background-color: #1a6bf5;
+	}
+
+	@include mobile {
+		margin: auto;
+		width: 90%;
+	}
+}
+
+.resend {
+	margin-top: 2.4rem;
+	font-size: 1.4rem;
+	color: #676c7a;
+}
+
+.resendButton {
+	display: block;
+	margin: 2.4rem 7rem;
+	background: none;
+	border: none;
+	color: #2d3c50;
+	font-size: 1.4rem;
+	cursor: pointer;
+	font-weight: bold;
+
+	&:disabled {
+		color: #999;
+		cursor: not-allowed;
+	}
+}
+
+.timerText {
+	text-align: center;
+	color: #94a3b8;
+	font-size: 14px;
+	margin-top: 24px;
+}
+
+.serverError {
+	background-color: rgba(255, 77, 79, 0.1);
+	color: #ff4d4f;
+	padding: 1.2rem;
+	border-radius: 0.8rem;
+	font-size: 1.4rem;
+	text-align: center;
+	border: 1px solid rgba(255, 77, 79, 0.2);
+	animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
